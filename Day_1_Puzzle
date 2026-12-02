@@ -1,0 +1,9 @@
+This is the method which, I've solved the Day 1 puzzle.
+
+I'll add the ways I've solved these puzzles, if needed, I'll add the code snippets.
+
+For day 1 puzzle, I've found the frequency first, then, created a map<int, int> to get the elements sorted based on their frequency.
+
+Then, for part 1, I've multiplied the most repeated values. 
+
+For part 2, I've multiplied the least repeated values.
