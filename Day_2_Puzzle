@@ -1,0 +1,129 @@
+For this puzzle, the first prerequisite is to create a string with sufficient set of characters in the sequence 'roygbv' where each represents a color.
+
+I've created a string with length 100000 where, this pattern of 'roygbv' is repeated.
+
+Following is the snippet for that..
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    vector<char> domain = {'r','o','y','g', 'b', 'v'};
+    string s;
+    int th = 500000;
+    int i = 0;
+    while(th > 0){
+        s.push_back(domain[i]);
+        i++;
+        if(i == 6){
+            i = 0;
+        }
+        th--;
+    }
+    cout<<s<<endl<<endl;
+}
+
+
+With this, I got the string. Now, my thought process is to define two flags - left and right, where, both points initially at 0.
+Now, for each character of the input, we have to check whether it is equivalent to the current character of the formed string.
+If it is equal, then, we've to find the difference between left and right, as that's the distance it has travelled. 
+Then, we've to assign the right's value to left, as we've travelled that distance and left is the new source. After that, 
+we'll increment right and break it. Then, we'll proceed to the next character. 
+If the current character of the input is not equivalent to the character of the formed string, then, we'll increment right.
+
+
+Following is the code snippet for that.
+
+s = 'roygbv..' # The string is large enough, but, for simplicity, I'm including only six characters.
+# I can successfully write the code in cpp, but due to the large size, there were some errors there, so, I rewrote in Python.
+
+left, right = 0, 0
+input_val = input()
+
+count = 0
+for i in range(len(input_val)):
+    while right < len(s):
+        if s[right] == input_val[i]:
+            count = count + (right - left)
+            left = right
+            right += 1
+            break
+        else:
+            right += 1
+
+print(count)
+
+With this snippet, I've answered Part 1 of day 2 puzzle. 
+
+For part 2, as there is a rearrangement needed according to the distance, I've used an another code snippet to rearrange it.
+Following is the snippet - I could have used function here, but, due to continuous thinking of the thought process, it didn't click for me during that time.
+
+#include <bits/stdc++.h>
+using namespace std;
+int main()
+{
+    string s;
+    cin>>s;
+    unordered_map<char, int> hash;
+    for(int i=0; i<s.size(); i++){
+        hash[s[i]]++;
+    }
+    string result;
+    if(hash['r'] > 0){
+        for(int i=0; i<hash['r']; i++){
+            result.push_back('r');
+        }
+    }
+    if(hash['v'] > 0){
+        for(int i=0; i<hash['v']; i++){
+            result.push_back('v');
+        }
+    }
+    if(hash['b'] > 0){
+        for(int i=0; i<hash['b']; i++){
+            result.push_back('b');
+        }
+    }
+    if(hash['g'] > 0){
+        for(int i=0; i<hash['g']; i++){
+            result.push_back('g');
+        }
+    }
+    if(hash['y'] > 0){
+        for(int i=0; i<hash['y']; i++){
+            result.push_back('y');
+        }
+    }
+    if(hash['o'] > 0){
+        for(int i = 0; i < hash['o']; i++){
+            result.push_back('o');
+        }
+    }
+    cout<<result<<endl;
+}
+
+
+Here, I've used this order, as, We've to find the farthest distance, here, r is more farther, then b, and so on, So, I've used this.
+
+Also, there is a catch, where, in the question, for part 2, it is assumed that, even though the first character of the input is r and the current character of the formed string is r, it should not be 0, but it has to be 6. So, to accomodate that logic, I've changed the right to 1.
+
+Following is the snippet with some changes, as I discussed. Another catch is, we've to provide the rearranged input to this program.
+
+s = 'roygbv..'
+left, right = 0, 1
+input_val = input()
+
+count = 0
+for i in range(len(input_val)):
+    while right < len(s):
+        if s[right] == input_val[i]:
+            count = count + (right - left)
+            left = right
+            right += 1
+            break
+        else:
+            right += 1
+
+print(count)
+
+This is my thought process in Day 2 puzzle.
